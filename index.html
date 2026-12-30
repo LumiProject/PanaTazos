@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🃏</text></svg>">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PanasTazos · Bot de cartas y tazos para Discord</title>
+<meta name="description" content="Abre sobres, arma tu mazo y duela en Discord con PanasTazos, un bot del ecosistema Lumi Project.">
+<link rel="icon" href="assets/chicas/chill.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Nunito+Sans:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<header class="barra">
+  <a class="logo" href="#inicio">PANAS<span>TAZOS</span></a>
+  <nav>
+    <a href="#ciclo">Cómo jugar</a><a href="#elementos">Elementos</a><a href="#guia">Guía</a><a href="#duelos">Duelos</a><a href="#cartas">Cartas</a>
+  </nav>
+  <a class="btn chico" data-link="invitar">Invitar</a>
+</header>
+
+<main>
+<section id="inicio" class="hero">
+  <div>
+    <p class="estado"><i></i><span id="estado-bot"></span></p>
+    <h1>Abre sobres.<br>Junta tazos.<br><em>Reta a tus panas.</em></h1>
+    <p class="lead">El bot de cartas donde los usuarios de tu servidor son las estrellas de la colección.</p>
+    <div class="botones">
+      <a class="btn" data-link="invitar">Invitar a Discord</a>
+      <a class="btn linea" href="#guia">Ver la guía</a>
+      <a class="btn linea" data-link="soporte">Servidor de soporte</a>
+    </div>
+    <p id="server" class="mono tenue"></p>
+  </div>
+  <div class="mesa">
+    <img class="hero-chica" id="hero-chica" src="assets/chicas/noche.png" alt="Mascota anime del elemento Noche">
+    <button class="tazo" id="tazo" type="button" aria-label="Girar el tazo">
+      <span class="cara frente"><img id="tazo-img" src="assets/chicas/noche.png" alt=""><b id="tazo-nombre">NOCHE</b></span>
+      <span class="cara dorso"><b>ATK 1500</b><b>DEF 1200</b><small>ejemplo</small></span>
+    </button>
+    <p class="mono tenue pista">Mueve el puntero · toca el tazo para voltearlo</p>
+  </div>
+</section>
+
+<section id="ciclo">
+  <h2>El ciclo de juego</h2>
+  <ol class="etapas" id="etapas"></ol>
+</section>
+
+<section id="elementos">
+  <h2>Laboratorio elemental</h2>
+  <p>Elige un elemento. Cada uno hace <b>+20% de daño</b> al que le sigue.</p>
+  <div class="ciclo-el" id="selector"></div>
+  <div class="ficha">
+    <img id="el-img" src="assets/chicas/noche.png" alt="">
+    <div aria-live="polite">
+      <h3 id="el-nombre"></h3>
+      <p id="el-ventaja"></p>
+      <p id="el-desventaja"></p>
+    </div>
+  </div>
+  <h3>Pociones</h3>
+  <div class="tabla"><table><thead><tr><th>Poción</th><th>Efecto</th></tr></thead><tbody id="pociones"></tbody></table></div>
+  <p class="tenue">Valores configurables en <code>config.py</code>. Los relojes se bloquean si tu sobre gratis ya está listo.</p>
+</section>
+
+<section id="guia">
+  <h2>Guía de duelos</h2>
+  <p>En Discord usa <code>/guia</code> o el botón <b>¿Cómo se juega?</b>. Se abre en modo privado: solo tú la ves.</p>
+  <div class="visor">
+    <div id="lamina" aria-live="polite"></div>
+    <div class="controles">
+      <button class="btn linea chico" id="ant" type="button">← Anterior</button>
+      <span class="mono" id="pag"></span>
+      <button class="btn linea chico" id="sig" type="button">Siguiente →</button>
+    </div>
+  </div>
+</section>
+
+<section id="duelos">
+  <h2>Bitácora de duelo</h2>
+  <div class="dos">
+    <article class="panel">
+      <span class="sello">Combate rápido</span>
+      <h3>Por rondas</h3>
+      <div class="versus mono"><b>1500</b><span>&gt;</span><b>1200</b></div>
+      <p>Gana la cifra mayor. Margen de victoria: <b class="mono">+300</b>.</p>
+    </article>
+    <article class="panel">
+      <span class="sello obra">En integración</span>
+      <h3>Táctico por turnos</h3>
+      <p class="mono">LP · ejemplo</p>
+      <div class="lp"><i style="--v:75%"></i></div><div class="lp rival"><i style="--v:45%"></i></div>
+      <p>ATK/DEF, cartas boca abajo, sacrificios y objetos como magia o trampa.</p>
+    </article>
+  </div>
+  <ul class="motor mono" id="motor"></ul>
+</section>
+
+<section id="cartas">
+  <h2>Catálogo de cartas</h2>
+  <p>Las cartas de usuarios son el corazón del servidor. Los personajes se reservan para eventos, temporadas y jefes. <span class="tenue">Las cartas de abajo son de muestra.</span></p>
+  <div class="filtros">
+    <label>Elemento <select id="f-el"></select></label>
+    <label>Rareza <select id="f-ra"></select></label>
+  </div>
+  <div class="album" id="album"></div>
+</section>
+
+<section class="final">
+  <img src="assets/chicas/dia.png" alt="">
+  <div>
+    <h2>¿Listo para tu primer sobre?</h2>
+    <div class="botones"><a class="btn" data-link="invitar">Invitar PanasTazos</a><a class="btn linea" data-link="soporte">Entrar al soporte</a></div>
+  </div>
+  <img src="assets/chicas/caos.png" alt="">
+</section>
+</main>
+<footer>PanasTazos · Lumi Project · No afiliado a Discord Inc.</footer>
+<script src="js/datos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

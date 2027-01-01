@@ -1,7 +1,7 @@
 // EDITA AQUÍ: textos, enlaces, cartas y pociones. Sincronízalo con tu config.py.
 const DATOS = {
   enlaces: {
-    invitar: "https://discord.com/oauth2/authorize?client_id=1586114695461601303",
+    invitar: "https://discord.com/oauth2/authorize?client_id=1586114695461601303&permissions=8&integration_type=0&scope=bot+applications.commands",
     soporte: "https://discord.gg/wzBBQ574Ma",
   },
   codigoInvitacion: "wzBBQ574Ma",
